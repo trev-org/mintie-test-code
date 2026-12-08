@@ -1,4 +1,14 @@
-export function twoSum(nums: readonly number[], target: number): [number, number] | null {
+export class NoPairError extends Error {
+  readonly target: number;
+
+  constructor(target: number) {
+    super(`No two values add up to ${target}`);
+    this.name = "NoPairError";
+    this.target = target;
+  }
+}
+
+export function twoSum(nums: readonly number[], target: number): [number, number] {
   const seen = new Map<number, number>();
 
   for (let index = 0; index < nums.length; index += 1) {
@@ -10,5 +20,5 @@ export function twoSum(nums: readonly number[], target: number): [number, number
     seen.set(value, index);
   }
 
-  return null;
+  throw new NoPairError(target);
 }

@@ -27,7 +27,7 @@
   "edgeCases": [
     "The matching value may appear twice at different indexes.",
     "Negative values and a negative target are valid.",
-    "Return null when no pair exists."
+    "Throw NoPairError when no pair exists."
   ],
   "relatedPatterns": [
     "complexity-analysis",
