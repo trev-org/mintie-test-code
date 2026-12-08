@@ -1,0 +1,35 @@
+{
+  "id": 217,
+  "slug": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "difficulty": "easy",
+  "sourceUrl": "https://leetcode.com/problems/contains-duplicate/",
+  "summary": "Determine whether any value appears at least twice in an array.",
+  "algorithmSteps": [
+    "Create an empty set of seen values.",
+    "For each value, return true if the set already contains it.",
+    "Otherwise add the value to the set, and return false after the loop."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "examples": [
+    {
+      "input": "containsDuplicate([1, 2, 3, 1])",
+      "output": "true",
+      "explanation": "The value 1 appears at indexes 0 and 3."
+    },
+    {
+      "input": "containsDuplicate([1, 2, 3, 4])",
+      "output": "false",
+      "explanation": "Every value is distinct."
+    }
+  ],
+  "edgeCases": [
+    "An empty array has no duplicates.",
+    "A single-element array has no duplicates.",
+    "Negative values are valid."
+  ],
+  "relatedPatterns": [
+    "hash-maps"
+  ]
+}
