@@ -116,10 +116,6 @@ async function validateProblems(patterns) {
     ]);
   }
 
-  if (directories.length !== 10) {
-    throw new Error(`Expected 10 problems, found ${directories.length}`);
-  }
-
   for (const [slug, pattern] of patterns) {
     for (const problemSlug of pattern.exampleProblemSlugs) {
       if (!slugs.has(problemSlug)) {
@@ -127,8 +123,10 @@ async function validateProblems(patterns) {
       }
     }
   }
+
+  return directories.length;
 }
 
 const patterns = await validatePatterns();
-await validateProblems(patterns);
-console.log(`Validated 10 problems and ${patterns.size} patterns.`);
+const problemCount = await validateProblems(patterns);
+console.log(`Validated ${problemCount} problems and ${patterns.size} patterns.`);
