@@ -13,3 +13,8 @@ test("returns -1 for a missing target", () => {
 test("handles an empty array", () => {
   assert.equal(binarySearch([], 1), -1);
 });
+
+test("returns the first index when the target repeats", () => {
+  assert.equal(binarySearch([1, 2, 2, 2, 3], 2), 1);
+  assert.equal(binarySearch([2, 2, 2, 2], 2), 0);
+});
